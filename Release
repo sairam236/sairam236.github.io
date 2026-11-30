@@ -1,0 +1,8 @@
+Origin: SideVoice Repo
+Label: SideVoice
+Suite: stable
+Version: 1.0
+Codename: ios
+Architectures: iphoneos-arm64 iphoneos-arm
+Components: main
+Description: SideVoice 个人 iOS 越狱插件发布源（支持无根与有根越狱）
