@@ -112,6 +112,21 @@
       font-size: 14px;
       color: var(--muted);
     }
+    .pkg-empty {
+      margin: 0;
+      padding: 18px 20px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .pkg-empty code {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+    }
     .footer {
       text-align: center;
       font-size: 12px;
@@ -139,15 +154,8 @@
 
     <section class="card">
       <h2>已收录插件</h2>
-      <ul class="pkg-list">
-        <li class="pkg-item">
-          <div class="pkg-head">
-            <strong>SideVoice Tweak</strong>
-            <span class="pkg-meta">v1.0.0 · iphoneos-arm64</span>
-          </div>
-          <p class="pkg-desc">专为 iOS 越狱环境打造的轻量增强插件</p>
-        </li>
-      </ul>
+      <!-- PKG_LIST_START -->
+      <!-- PKG_LIST_END -->
     </section>
 
     <p class="footer">支持架构：iphoneos-arm64 · iphoneos-arm</p>

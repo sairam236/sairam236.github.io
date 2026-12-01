@@ -1,6 +1,6 @@
 {
-  "minVersion": "0.1",
-  "headerImage": "https://sidevoicerepo.github.io/CydiaIcon.png",
+  "minVersion": "0.4",
+  "headerImage": "https://sidevoicerepo.github.io/featured/sidevoice.png",
   "tintColor": "#0D9488",
   "tabs": [
     {
@@ -15,7 +15,12 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "这是预置的插件详情页示例。\n\n你可以直接把编译好的 .deb 文件拖到上方区域，工作台会自动解析包名、版本号和架构，并在导出 ZIP 时一并打包进 debs/ 目录。",
+          "markdown": "**SideVoice** 是一款为 iOS 15–16 越狱设备设计的系统级虚拟麦克风与屏幕回放插件。\n\n支持 **Rootless（无根）/ Rootful（有根）** 两种越狱环境，可在「人声+音乐混音」与「纯音频替换」之间实时切换，内置说话自动压低伴奏（Sidechain Ducking）与抗回声消除。\n\n同时提供低内存占用的后台屏幕环形缓存，通过全局悬浮球一键回看前几秒画面并保存到相册。",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**兼容应用**：微信、QQ、FaceTime、Discord 等调用麦克风的应用。",
           "useSpacing": true
         },
         {
@@ -35,7 +40,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "架构",
-          "text": "iphoneos-arm64 (Rootless 无根越狱)"
+          "text": "iphoneos-arm64 / iphoneos-arm"
         },
         {
           "class": "DepictionTableTextView",
@@ -72,5 +77,6 @@
       ]
     }
   ],
-  "class": "DepictionTabView"
+  "class": "DepictionTabView",
+  "backgroundColor": "#0f172a"
 }
