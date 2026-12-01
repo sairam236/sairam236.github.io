@@ -47,9 +47,9 @@ DEFAULT_CONFIG = {
         "suite": "stable",
         "version": "1.0",
         "codename": "ios",
-        "architectures": "iphoneos-arm64 iphoneos-arm",
+        "architectures": "iphoneos-arm64",
         "components": "main",
-        "description": "SideVoice 个人 iOS 越狱插件发布源（支持无根与有根越狱）",
+        "description": "SideVoice 个人 iOS 越狱插件发布源（无根越狱）",
     },
     # 首页精选横幅；图片放 featured/ 下。留空就不生成 sileo-featured.json
     "featured": [],

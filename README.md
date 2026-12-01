@@ -1,6 +1,6 @@
 # SideVoice Repo
 
-SideVoice 的官方 Sileo / Cydia 插件源。
+SideVoice 的官方 Sileo / Zebra 插件源。
 
 **源地址：<https://sidevoicerepo.github.io/>**
 
@@ -12,7 +12,7 @@ SideVoice 的官方 Sileo / Cydia 插件源。
 
 ## 关于 SideVoice
 
-SideVoice 是一款专为 **iOS 15–16 越狱设备**打造的系统级虚拟麦克风与屏幕回放插件（支持 Rootless / Rootful）。
+SideVoice 是一款专为 **iOS 15–16 越狱设备**打造的系统级虚拟麦克风与屏幕回放插件（Rootless 无根越狱）。
 
 - **虚拟麦克风**：把人声与音乐混音、或纯音频替换，实时切换
 - **Sidechain Ducking**：说话时自动压低背景音乐
