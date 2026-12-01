@@ -74,6 +74,57 @@ git add -A && git commit -m "SideVoice 1.1.0" && git push
 
 ---
 
+## 更新一个插件（版本怎么管）
+
+这是最容易搞错的地方，先记住一句话：
+
+> **包靠 `Package:` 字段识别，不靠文件名。版本靠 `Version:` 字段判断新旧。**
+
+所以更新插件**只需要两步**：改 `DEBIAN/control` 里的 `Version`，然后重新打包。文件名随便叫什么都行——`SideVoice.deb`、`com.sidevoice.tweak_9.9.deb` 都不影响客户端识别。
+
+### 推荐做法：换版本号 + 删掉旧包
+
+```bash
+# 1. 改 control
+#    Version: 1.0.0  →  Version: 1.1.0
+
+# 2. 重新打包（文件名带上版本号，纯粹为了自己看得清）
+dpkg-deb --root-owner-group -Zxz --build SideVoice \
+  debs/com.sidevoice.tweak_1.1.0_iphoneos-arm64.deb
+
+# 3. 删掉旧的那份，只留最新
+rm debs/com.sidevoice.tweak_1.0.0_iphoneos-arm64.deb
+
+# 4. 重建 + 自检 + 推送
+python3 tools/build_repo.py --clean --base-url https://sidevoicerepo.github.io
+python3 tools/check.py _site
+git add -A && git commit -m "SideVoice 1.1.0" && git push
+```
+
+手机上 Sileo 刷新后会出现「更新」按钮，点一下就是升级。升级走的是 dpkg 的正常流程，会覆盖旧文件，你在 `/var/mobile` 里的用户数据不会被清掉。
+
+### 三种做法，只有一种是对的
+
+| 做法 | 结果 |
+|---|---|
+| **改版本号 + 删旧包** ✅ | 客户端显示更新，用户能平滑升级 |
+| 改版本号 + 保留旧包 ⚠️ | 两个版本并存，客户端装最新那个。旧包一直占仓库空间，用户看不到历史版本（Sileo 不展示多版本），不推荐但不出错 |
+| **只换文件名、版本号不变** ❌ | 客户端认为「还是同一个版本」，**不会提示更新**。即使 deb 内容完全不同 |
+
+最后一种是最容易踩的坑——你确实换了文件，但 `Version: 1.0.0` 没变，Sileo 就认为没变化。
+
+### 关于文件名重复
+
+同一个文件名（比如 `com.sidevoice.tweak_1.1.0_iphoneos-arm64.deb`）连续用两次是**完全可以**的：后一次打包直接覆盖前一个文件，`git` 里也能看到替换后的内容。只要版本号递增了，客户端就会正常收到更新。
+
+反过来，**同版本号不同文件名**放两份进 `debs/` 会出问题：索引里出现两条 `Package: com.sidevoice.tweak` + `Version: 1.0.0`，客户端只会随便挑一条。`check.py` 能跑过（两条都自洽），但这种状态没有任何意义，别这么做。
+
+### 包名不能改
+
+`Package: com.sidevoice.tweak` 就是安装到设备上的唯一标识。改了包名等于发布了一个全新插件，已装用户不会升级，只会多出一个并存的包。真要换包名，得在旧的 `control` 里加一行 `Replaces: 新包名`。
+
+---
+
 ## 两个脚本在干什么
 
 ### `tools/build_repo.py`
