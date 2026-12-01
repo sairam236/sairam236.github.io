@@ -110,7 +110,8 @@ git add -A && git commit -m "SideVoice 1.1.0" && git push
 2. （可选）**Settings → Secrets and variables → Actions** 加 `GPG_PRIVATE_KEY`，值是导出的私钥：
 
    ```bash
-   gpg --armor --export-secret-keys <你的指纹>
+   FPR=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr/{print $10; exit}')
+   gpg --armor --export-secret-keys "$FPR"
    ```
 
 3. （可选）如果私钥设了密码，再加一个 `GPG_PASSPHRASE`
