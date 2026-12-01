@@ -100,7 +100,11 @@ def check(site: Path) -> None:
     text = pkgs.read_text("utf-8")
     entries = parse_stanzas(text)
     if not entries:
-        add(FAIL, "Packages 是空的", "debs/ 里没有 .deb —— 源能加，但看不到任何插件")
+        # 空索引不算错误：刚建好的源、或临时把某个包下架时都会是空的。
+        # 这里必须放行，否则 CI 失败会导致 Pages 不重新部署，
+        # 已经下架的包会继续挂在线上下载到。
+        add(WARN, "Packages 是空的",
+            "debs/ 里没有 .deb —— 源能加，但看不到任何插件")
     else:
         add(OK, f"Packages 有 {len(entries)} 个包", "")
 

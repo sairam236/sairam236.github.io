@@ -26,11 +26,9 @@ SideVoice 是一款专为 **iOS 15–16 越狱设备**打造的系统级虚拟�
 
 ## 现在源里有什么
 
-| 包 | 版本 | 架构 | 说明 |
-|---|---|---|---|
-| `com.sidevoice.repo.welcome` | 1.0.0 | `iphoneos-arm` | 源连通性验证包。装上会在设备里留一个说明文件，不碰任何系统文件，可以随时卸载 |
+**源已经能正常访问，但暂时是空的**——`debs/` 目录还是空的，等 SideVoice 的 deb 做出来放进去，索引会自动更新。
 
-`depictions/com.sidevoice.tweak.json` 里已经写好了 SideVoice 的完整介绍页，等真正的插件 deb 放进 `debs/` 之后，索引会**自动**把它挂上，精选横幅也会自动出现——不需要改任何代码。
+`depictions/com.sidevoice.tweak.json` 里已经写好了 SideVoice 的完整介绍页，等插件 deb 放进 `debs/` 之后，索引会**自动**把它挂上，精选横幅也会自动出现——不需要改任何代码。
 
 ---
 
