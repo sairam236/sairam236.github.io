@@ -4,6 +4,8 @@ SideVoice 的官方 Sileo / Cydia 插件源。
 
 **源地址：<https://sidevoicerepo.github.io/>**
 
+作者 **Quasar** · 联系 <sidevoice@126.com>
+
 在 Sileo 里打开「源」→ 右上角 `+` → 粘贴上面的地址 → 添加。
 或者直接点：[添加到 Sileo](sileo://source/https://sidevoicerepo.github.io/)
 
@@ -153,3 +155,11 @@ APT 会拿 `Release` 所在地址去拼 `Filename`。写成绝对路径在换域
 - [Sileo 开发者文档](https://developer.getsileo.app/) —— 仓库规范、SileoDepiction 全部字段
 - [Debian Repository Format](https://wiki.debian.org/DebianRepository/Format) —— `Release` / `Packages` 的权威定义
 - [repo.dynastic.co](https://repo.dynastic.co/) / [repo.chariz.com](https://repo.chariz.com/) —— 可以拿来对照的真实源
+
+---
+
+## 联系
+
+有问题、发现 bug，或者想装 SideVoice，发邮件到 [sidevoice@126.com](mailto:sidevoice@126.com)。
+
+作者：**Quasar**

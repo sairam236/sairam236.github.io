@@ -55,7 +55,14 @@
         {
           "class": "DepictionTableTextView",
           "title": "作者",
-          "text": "sidevoiceRepo"
+          "text": "Quasar"
+        },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "联系作者",
+          "action": "mailto:sidevoice@126.com",
+          "openExternal": true,
+          "yPadding": 8
         }
       ]
     },

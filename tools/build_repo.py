@@ -210,6 +210,12 @@ def write_release(cfg: dict, files: list[Path]) -> Path:
         # Date 用 UTC，客户端不看，但 Debian 格式要求有
         "Date: " + _now_rfc2822(),
     ]
+    # 作者与联系方式：Debian 规范没有这两个字段，但写在 Description 之后
+    # 不影响任何客户端解析，apt 会原样保留。有些客户端还会显示 Origin 之外的署名。
+    if rel.get("author"):
+        lines.insert(8, f"Author: {rel['author']}")
+    if rel.get("contact"):
+        lines.insert(9, f"Contact: {rel['contact']}")
 
     # 只写真实的文件，绝不包含 Release 自己
     for algo, label in (("md5", "MD5Sum"), ("sha1", "SHA1"), ("sha256", "SHA256"), ("sha512", "SHA512")):
@@ -330,6 +336,10 @@ def render_index(entries: list[dict], cfg: dict, base: str) -> None:
         return
 
     html = src.read_text("utf-8")
+    # 作者署名由 config.json 驱动，页脚不用改两处
+    rep = cfg.get("repo", {})
+    html = html.replace("{{AUTHOR}}", rep.get("author", ""))
+    html = html.replace("{{CONTACT}}", rep.get("contact", ""))
     m = re.search(r"(<!-- PKG_LIST_START -->)(.*?)(<!-- PKG_LIST_END -->)", html, re.S)
     if not m:
         print("  index.html：没有找到 PKG_LIST 标记，跳过注入")

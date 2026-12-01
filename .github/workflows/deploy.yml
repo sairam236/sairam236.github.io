@@ -25,17 +25,27 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y dpkg-dev apt-utils gnupg bzip2 xz-utils
 
-      - name: 导入签名私钥
-        if: env.GPG_PRIVATE_KEY != ''
+      # 签名是可选能力：没配私钥也要能正常发布，只是客户端会提示「未验证的源」。
+      # 所以这里不靠 if 判断 secrets（step 级 if 里的 env/secrets 行为容易踩空），
+      # 直接在脚本里分支，逻辑一眼看得见。
+      - name: 导入签名私钥（没配置就跳过）
         env:
           GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
         run: |
           set -euo pipefail
+          if [ -z "${GPG_PRIVATE_KEY:-}" ]; then
+            echo "没有配置 GPG_PRIVATE_KEY，这次构建不签名"
+            exit 0
+          fi
           mkdir -p ~/.gnupg && chmod 700 ~/.gnupg
-          echo "$GPG_PRIVATE_KEY" | gpg --batch --import
+          printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --import
           FPR=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr/{print $10; exit}')
-          [ -n "$FPR" ] || { echo "导入后仍找不到私钥"; exit 1; }
+          if [ -z "$FPR" ]; then
+            echo "::error::导入后仍找不到私钥，检查 GPG_PRIVATE_KEY 是不是完整的 armored 私钥"
+            exit 1
+          fi
           echo "GPG_KEY_ID=$FPR" >> "$GITHUB_ENV"
+          echo "已导入私钥 $FPR"
 
       - name: 构建索引
         env:

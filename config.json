@@ -7,7 +7,9 @@
     "codename": "ios",
     "architectures": "iphoneos-arm64 iphoneos-arm",
     "components": "main",
-    "description": "SideVoice 个人 iOS 越狱插件发布源（支持无根与有根越狱）"
+    "description": "SideVoice 个人 iOS 越狱插件发布源（支持无根与有根越狱）",
+    "author": "Quasar",
+    "contact": "sidevoice@126.com"
   },
   "featured": [
     {
